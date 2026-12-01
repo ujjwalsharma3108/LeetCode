@@ -1,16 +1,21 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        coll = {}
+        dic = {}
+
         for i in nums:
-            if i in coll:
-                coll[i] +=1
+            if i in dic:
+                dic[i] +=1
             else:
-                coll[i] = 1
-
-        new_list = sorted(coll.values(),reverse=True)[:k]
-        print(new_list)
-
-        return [i  for i , j in coll.items() if j in new_list]
+                dic[i] =1
         
+        sorted_arr = [[] for _ in range(len(nums))]
 
-        
+        for i,j in dic.items():
+            sorted_arr[j-1].append(i)
+        res = []
+        for i in range(len(nums),0,-1):
+            for s in sorted_arr[i-1]:
+                res.append(s)
+                if len(res) == k:
+                    return res
+        return False
